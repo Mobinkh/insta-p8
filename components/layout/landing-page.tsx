@@ -23,6 +23,23 @@ export function LandingPage() {
   }, [])
 
   const handleLogin = () => {
+    // Unified Login (Facebook Login for Business with a configuration id) — the
+    // login product Meta gives new apps. Enabled by NEXT_PUBLIC_META_CONFIG_ID.
+    // Permissions come from the configuration, so no `scope` is sent.
+    const configId = process.env.NEXT_PUBLIC_META_CONFIG_ID
+    if (configId) {
+      const params = new URLSearchParams({
+        client_id: process.env.NEXT_PUBLIC_META_APP_ID ?? "",
+        config_id: configId,
+        redirect_uri: process.env.NEXT_PUBLIC_INSTAGRAM_REDIRECT_URI ?? "",
+        response_type: "code",
+        override_default_response_type: "true",
+        state: crypto.randomUUID(),
+      })
+      window.location.href = `https://www.facebook.com/dialog/oauth?${params.toString()}`
+      return
+    }
+
     // Instagram Business Login (Instagram API with Instagram Login). client_id must be the
     // Instagram app ID from the Instagram product page, not the parent Meta app ID.
     window.location.href = `https://www.instagram.com/oauth/authorize?enable_fb_login=0&force_authentication=1&client_id=${process.env.NEXT_PUBLIC_INSTAGRAM_APP_ID}&redirect_uri=${process.env.NEXT_PUBLIC_INSTAGRAM_REDIRECT_URI}&response_type=code&scope=instagram_business_basic%2Cinstagram_business_manage_messages%2Cinstagram_business_manage_comments`

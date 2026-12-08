@@ -348,6 +348,8 @@ instagram_business_manage_comments
 
 ### 5. Configure environment variables
 
+> **New Meta app?** Meta now only offers *API setup with Unified login*. Follow [UNIFIED_LOGIN_SETUP.md](UNIFIED_LOGIN_SETUP.md) instead of the Instagram app ID/secret below.
+
 Create `.env.local`:
 
 ```env
@@ -391,6 +393,10 @@ http://localhost:3000
 | `INSTAGRAM_APP_SECRET` | ✅ | Instagram app secret for token exchange |
 | `NEXT_PUBLIC_INSTAGRAM_REDIRECT_URI` | ✅ | OAuth redirect URI |
 | `INSTAGRAM_WEBHOOK_VERIFY_TOKEN` | ✅ | Webhook verification token |
+| `SESSION_SECRET` | ✅ (prod) | Random string ≥32 chars that signs the dashboard session cookie |
+| `NEXT_PUBLIC_META_APP_ID` | Unified Login | Meta App ID (App settings → Basic) |
+| `NEXT_PUBLIC_META_CONFIG_ID` | Unified Login | Login configuration id; setting it enables Unified Login |
+| `META_APP_SECRET` | Unified Login | Meta App secret (code exchange + webhook signatures) |
 | `GATEWAY_SECRET` | Optional | Secret used for AI gateway/proxy calls |
 | `API_SECRET_KEY` | Optional | Internal API secret for publishing hooks |
 
